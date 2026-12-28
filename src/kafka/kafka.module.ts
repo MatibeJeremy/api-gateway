@@ -10,9 +10,11 @@ import {KafkaProducerService} from "./kafka-producer.service.js";
                 transport: Transport.KAFKA,
                 options: {
                     client: {
+                        retry: {retries: 15},
                         brokers: [process.env.KAFKA_BROKER || 'localhost:9092'],
                     },
                     consumer: {
+                        allowAutoTopicCreation: true,
                         groupId: `${process.env.SERVICE_NAME}-producer`,
                     },
                 },
