@@ -1,0 +1,32 @@
+name: PR checks
+on:
+  pull_request:
+    branches: [master, main]
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  basic-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npx eslint "{src,test}/**/*.ts"
+      - name: Type-check
+        run: npx tsc --noEmit -p tsconfig.build.json
+      - name: Build
+        run: npm run build
+    #   - name: Unit tests
+    #     run: npm test --if-present
