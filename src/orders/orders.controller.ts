@@ -26,6 +26,8 @@ export class OrdersController {
             };
         }
 
+        console.log("Cache...", cached);
+
         // Fallback — pretend to request from Orders Service (later we will improve this)
         const order = { id, status: 'unknown', cached: false };
 
